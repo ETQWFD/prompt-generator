@@ -9,8 +9,6 @@
 import Foundation
 import SwiftUI
 
-private let updateRepositorySlug = "ETQWFD/prompt-generator"
-
 enum UpdateCheckOutcome {
     case upToDate(current: String)
     case update(UpdateRelease)
@@ -19,11 +17,6 @@ enum UpdateCheckOutcome {
 
 @MainActor
 final class UpdateChecker: ObservableObject {
-    static let repository = updateRepositorySlug
-    static let releasesAPI = URL(string: "https://api.github.com/repos/\(updateRepositorySlug)/releases/latest") ?? URL(fileURLWithPath: "/")
-    static let releasesPage = URL(string: "https://github.com/\(updateRepositorySlug)/releases") ?? URL(fileURLWithPath: "/")
-    static let repositoryPage = URL(string: "https://github.com/\(updateRepositorySlug)") ?? URL(fileURLWithPath: "/")
-
     @Published var availableRelease: UpdateRelease?
     @Published var isChecking = false
     @Published var lastErrorMessage: String?
@@ -74,7 +67,7 @@ final class UpdateChecker: ObservableObject {
             defaults.set(Date(), forKey: lastCheckKey)
         }
 
-        var request = URLRequest(url: Self.releasesAPI)
+        var request = URLRequest(url: AppLinks.releasesAPI)
         request.httpMethod = "GET"
         request.timeoutInterval = 20
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
@@ -131,7 +124,7 @@ final class UpdateChecker: ObservableObject {
         var value = version.trimmingCharacters(in: .whitespacesAndNewlines)
         if value.hasPrefix("v") || value.hasPrefix("V") { value = String(value.dropFirst()) }
         let parts = value.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
-        let coreString = parts.first.map(String.init) ?? value
+        let coreString = parts.first.map { String($0) } ?? value
         let core = coreString.split(separator: ".").map { component -> Int in
             let digits = component.prefix(while: { $0.isNumber })
             return Int(digits) ?? 0

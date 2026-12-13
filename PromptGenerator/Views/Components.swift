@@ -204,7 +204,7 @@ struct ChipView: View {
             .padding(.vertical, 7)
             .foregroundStyle(isSelected ? Color.white : Color.primary)
             .background(
-                isSelected ? AnyShapeStyle(tint) : AnyShapeStyle(.thinMaterial),
+                isSelected ? AnyShapeStyle(tint) : AnyShapeStyle(Material.thinMaterial),
                 in: Capsule()
             )
             .overlay(

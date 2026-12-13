@@ -54,7 +54,7 @@ struct TemplatesView: View {
         .background(AppBackground())
         .navigationTitle("提示词百宝箱")
         .compactNavigationTitle()
-        .searchable(text: $query, prompt: tab == .templates ? "搜索模板、场景或关键词" : "搜索生图技巧")
+        .searchable(text: $query, prompt: searchPrompt)
         .toolbar {
             if isModal {
                 ToolbarItem(placement: .cancellationAction) {
@@ -67,6 +67,10 @@ struct TemplatesView: View {
                     .foregroundStyle(.secondary)
             }
         }
+    }
+
+    private var searchPrompt: LocalizedStringKey {
+        tab == .templates ? "搜索模板、场景或关键词" : "搜索生图技巧"
     }
 
     // MARK: - 模板列表

@@ -158,7 +158,7 @@ struct ProfileView: View {
                 .tint(Brand.accent)
                 .disabled(isChecking)
 
-                Link(destination: UpdateChecker.repositoryPage) {
+                Link(destination: AppLinks.repository) {
                     Label("GitHub", systemImage: "link")
                         .font(.subheadline.weight(.medium))
                 }

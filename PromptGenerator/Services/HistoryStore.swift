@@ -18,11 +18,12 @@ final class HistoryStore: ObservableObject {
     private let maxRecords = 1_200
 
     init() {
-        let base = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            ?? fileManager.temporaryDirectory
+        let fm = FileManager.default
+        let base = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? fm.temporaryDirectory
         let folder = base.appendingPathComponent("PromptGenerator", isDirectory: true)
-        if !fileManager.fileExists(atPath: folder.path) {
-            try? fileManager.createDirectory(at: folder, withIntermediateDirectories: true)
+        if !fm.fileExists(atPath: folder.path) {
+            try? fm.createDirectory(at: folder, withIntermediateDirectories: true)
         }
         fileURL = folder.appendingPathComponent("history.json")
         load()

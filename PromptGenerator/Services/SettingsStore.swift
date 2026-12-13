@@ -10,8 +10,6 @@ import SwiftUI
 
 @MainActor
 final class SettingsStore: ObservableObject {
-    static let defaultBaseURL = "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
-
     @Published var apiKey: String
     @Published var baseURL: String {
         didSet { defaults.set(baseURL, forKey: Keys.baseURL) }
@@ -40,12 +38,13 @@ final class SettingsStore: ObservableObject {
     }
 
     init() {
+        let store = UserDefaults.standard
         apiKey = KeychainStore.read()
-        baseURL = defaults.string(forKey: Keys.baseURL) ?? AppConfig.defaultBaseURL
-        modelID = defaults.string(forKey: Keys.modelID) ?? AIModel.presets[0].id
-        customModelID = defaults.string(forKey: Keys.customModelID) ?? ""
-        appearance = AppAppearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
-        autoCheckUpdates = defaults.object(forKey: Keys.autoCheckUpdates) as? Bool ?? true
+        baseURL = store.string(forKey: Keys.baseURL) ?? AppConfig.defaultBaseURL
+        modelID = store.string(forKey: Keys.modelID) ?? AIModel.presets[0].id
+        customModelID = store.string(forKey: Keys.customModelID) ?? ""
+        appearance = AppAppearance(rawValue: store.string(forKey: Keys.appearance) ?? "") ?? .system
+        autoCheckUpdates = store.object(forKey: Keys.autoCheckUpdates) as? Bool ?? true
     }
 
     var resolvedModelID: String {

@@ -263,7 +263,7 @@ struct SettingsView: View {
                 Spacer()
             }
 
-            Link(destination: UpdateChecker.repositoryPage) {
+            Link(destination: AppLinks.repository) {
                 HStack {
                     Label("GitHub 开源仓库", systemImage: "link")
                     Spacer()

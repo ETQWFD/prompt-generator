@@ -10,7 +10,7 @@ import Foundation
 import Vision
 import CoreGraphics
 
-enum VisionError: LocalizedError {
+enum VisionError: LocalizedError, Sendable {
     case unsupportedImage
     case requestFailed(String)
 
@@ -25,7 +25,7 @@ enum VisionError: LocalizedError {
 }
 
 enum VisionAnalyzer {
-    struct Analysis {
+    struct Analysis: Sendable {
         let labels: [String]
         let recognizedText: [String]
 

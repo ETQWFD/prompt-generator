@@ -12,9 +12,15 @@ enum AppConfig {
     static let repository = "ETQWFD/prompt-generator"
 }
 
+enum AppLinks {
+    static let repository = URL(string: "https://github.com/ETQWFD/prompt-generator") ?? URL(fileURLWithPath: "/")
+    static let releases = URL(string: "https://github.com/ETQWFD/prompt-generator/releases") ?? URL(fileURLWithPath: "/")
+    static let releasesAPI = URL(string: "https://api.github.com/repos/ETQWFD/prompt-generator/releases/latest") ?? URL(fileURLWithPath: "/")
+}
+
 // MARK: - 提示语分类
 
-enum PromptCategory: String, Codable, CaseIterable, Identifiable {
+enum PromptCategory: String, Codable, CaseIterable, Identifiable, Hashable {
     case generation
     case optimization
     case translation
@@ -131,7 +137,7 @@ struct AIModel: Identifiable, Hashable {
 
 // MARK: - 生成模式
 
-enum GenerateMode: String, CaseIterable, Identifiable, Codable {
+enum GenerateMode: String, CaseIterable, Identifiable, Codable, Hashable {
     case image
     case imageToImage
     case video
@@ -173,7 +179,7 @@ enum GenerateMode: String, CaseIterable, Identifiable, Codable {
 
 // MARK: - 风格
 
-enum PromptStyle: String, CaseIterable, Identifiable, Codable {
+enum PromptStyle: String, CaseIterable, Identifiable, Codable, Hashable {
     case none
     case realistic
     case illustration
@@ -199,7 +205,7 @@ enum PromptStyle: String, CaseIterable, Identifiable, Codable {
 
 // MARK: - 优化方向
 
-enum OptimizeDirection: String, CaseIterable, Identifiable, Codable {
+enum OptimizeDirection: String, CaseIterable, Identifiable, Codable, Hashable {
     case quality
     case detail
     case composition
@@ -245,7 +251,7 @@ enum OptimizeDirection: String, CaseIterable, Identifiable, Codable {
 
 // MARK: - 翻译方向
 
-enum TranslationDirection: String, CaseIterable, Identifiable {
+enum TranslationDirection: String, CaseIterable, Identifiable, Hashable {
     case chineseToEnglish
     case englishToChinese
 
@@ -268,7 +274,7 @@ enum TranslationDirection: String, CaseIterable, Identifiable {
 
 // MARK: - 推理模式
 
-enum ReasoningMode: String, CaseIterable, Identifiable {
+enum ReasoningMode: String, CaseIterable, Identifiable, Hashable {
     case reverse
     case forward
 
@@ -309,7 +315,7 @@ enum ReasoningMode: String, CaseIterable, Identifiable {
 
 // MARK: - 外观
 
-enum AppAppearance: String, CaseIterable, Identifiable {
+enum AppAppearance: String, CaseIterable, Identifiable, Hashable {
     case system
     case light
     case dark
@@ -362,6 +368,13 @@ struct ImageTechnique: Identifiable, Hashable {
     let title: String
     let detail: String
     let tag: String
+
+    init(id: UUID = UUID(), title: String, detail: String, tag: String) {
+        self.id = id
+        self.title = title
+        self.detail = detail
+        self.tag = tag
+    }
 }
 
 // MARK: - 版本更新
@@ -376,7 +389,7 @@ private struct ReleaseAsset: Decodable {
     }
 }
 
-struct UpdateRelease: Identifiable, Codable, Equatable {
+struct UpdateRelease: Identifiable, Decodable, Equatable {
     let tagName: String
     let name: String
     let body: String
