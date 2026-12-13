@@ -1,0 +1,47 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Swift Package Manager
+.swiftpm/
+.build/
+Packages/
+Package.resolved
+
+# CocoaPods / Carthage（本项目不依赖，保留以防误用）
+Pods/
+Cartfile.resolved
+Carthage/Build/
+
+# 构建产物
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.app
+*.xcarchive
+
+# 凭证与本地配置
+*.mobileprovision
+*.p12
+*.cer
+*.key
+*.env
+Secrets.plist
+
+# 系统与编辑器
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 日志
+*.log
