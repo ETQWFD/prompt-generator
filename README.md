@@ -5,6 +5,7 @@
 [![SwiftUI](https://img.shields.io/badge/UI-100%25%20SwiftUI-purple)](https://developer.apple.com/xcode/swiftui/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/ETQWFD/prompt-generator?include_prereleases&sort=semver)](https://github.com/ETQWFD/prompt-generator/releases)
+[![Build](https://github.com/ETQWFD/prompt-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/ETQWFD/prompt-generator/actions/workflows/ci.yml)
 
 [简体中文](#简体中文) · [English](#english)
 
@@ -37,7 +38,7 @@
 
 ### 界面预览（截图占位）
 
-> 以下为设计占位图，首次发布后替换为 iPhone / iPad / Mac 实机截图。
+> 以下为 UI 设计预览图；正式上架前建议替换为 iPhone / iPad / Mac 实机截图。
 
 | 生成 | 优化 | 识图 | 历史 |
 | --- | --- | --- | --- |
